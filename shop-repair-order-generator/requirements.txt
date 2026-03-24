@@ -1,0 +1,2 @@
+# Day 1: stdlib only is fine. Add later if you want:
+# rich>=13.0.0

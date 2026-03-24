@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python Challenge Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <main class="container">
+      <header class="header">
+        <p class="header__eyebrow">Build · Ship · Learn</p>
+        <h1 class="header__title">
+          <span class="header__title-line">30-Day</span>
+          <span class="header__title-line header__title-line--accent">Python Challenge</span>
+        </h1>
+        <p class="header__desc">
+          Private tracker in your browser — data stays on this device unless you export a backup.
+        </p>
+      </header>
+
+      <section class="summary-grid">
+        <article class="card">
+          <h2>Shipped</h2>
+          <p id="shipped-count" class="metric">0</p>
+        </article>
+        <article class="card">
+          <h2>Total Days</h2>
+          <p id="total-days" class="metric">30</p>
+        </article>
+        <article class="card">
+          <h2>Progress</h2>
+          <p id="progress-percent" class="metric">0%</p>
+        </article>
+      </section>
+
+      <section class="progress-wrap">
+        <label for="progress-bar">Challenge Progress</label>
+        <progress id="progress-bar" value="0" max="30"></progress>
+      </section>
+
+      <section class="toolbar" aria-label="Filters and backup">
+        <div class="toolbar__group">
+          <span class="toolbar__label">View</span>
+          <button class="btn btn--ghost" id="show-all-btn" type="button">All days</button>
+          <button class="btn btn--ghost" id="show-unshipped-btn" type="button">Unshipped only</button>
+        </div>
+        <div class="toolbar__group toolbar__group--end">
+          <span class="toolbar__label">Backup</span>
+          <button class="btn btn--accent" id="export-btn" type="button">Export JSON</button>
+          <button class="btn btn--accent btn--accent-outline" id="import-btn" type="button">Import JSON</button>
+          <input id="import-file-input" type="file" accept="application/json,.json" hidden />
+        </div>
+      </section>
+
+      <div
+        id="banner"
+        class="banner banner--hidden"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        hidden
+      >
+        <span id="banner-text" class="banner-text"></span>
+        <button type="button" id="banner-dismiss" class="banner-dismiss" aria-label="Dismiss message">
+          ×
+        </button>
+      </div>
+
+      <aside class="tip-card" role="note">
+        <span class="tip-card__icon" aria-hidden="true">💾</span>
+        <p class="tip-card__text">
+          Everything saves in <strong>localStorage</strong>. Export occasionally so you don’t lose progress if you clear site data or switch computers — then Import on the new machine.
+        </p>
+      </aside>
+
+      <section class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Project</th>
+              <th>Status</th>
+              <th>Hours</th>
+              <th>Repo URL</th>
+              <th>LinkedIn URL</th>
+              <th>Daily Reflect</th>
+            </tr>
+          </thead>
+          <tbody id="days-tbody"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
